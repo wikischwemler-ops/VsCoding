@@ -32,12 +32,17 @@
 <p class="hint">Kommt eine Fehlermeldung: VS Code installieren (Haken „Zum PATH hinzufügen“ lassen) und das Terminal neu öffnen.</p>
 
 <h3>Schritt 2: Material Icon Theme installieren</h3>
-<p>Entweder per Befehl:</p>
+<ol>
+  <li>In VS Code mit <b>Strg+Shift+X</b> die Erweiterungen öffnen.</li>
+  <li>Nach <b>Material Icon Theme</b> suchen. Der Autor ist Philipp Kief, die ID lautet <code>PKief.material-icon-theme</code>.</li>
+  <li>Auf <b>Installieren</b> klicken.</li>
+  <li>Danach das Symbol-Design wählen (Schritt 3). Meist fragt VS Code beim Installieren danach.</li>
+</ol>
+<p>Alternativ im Terminal:</p>
 <pre><code>code --install-extension PKief.material-icon-theme</code></pre>
-<p>oder in VS Code: <b>Strg+Shift+X</b>, nach „Material Icon Theme“ (Herausgeber PKief) suchen, <b>Installieren</b> klicken.</p>
 
-<h3>Schritt 3: Icon-Theme aktivieren</h3>
-<p>Per Oberfläche: <b>Strg+Shift+P</b>, „Datei-Symboldesign“ (englisch „File Icon Theme“) eingeben, <b>Material Icon Theme</b> wählen.</p>
+<h3>Schritt 3: Symbol-Design aktivieren</h3>
+<p>Fragt VS Code nicht von selbst: <b>Strg+Shift+P</b> drücken, den Befehl „Dateisymbol-Design“ (englisch „File Icon Theme“) aufrufen und <b>Material Icon Theme</b> auswählen.</p>
 <p>Oder in der <code>settings.json</code> (<b>Strg+Shift+P</b>, „Benutzereinstellungen (JSON) öffnen“) diese Zeile eintragen:</p>
 <pre><code>"workbench.iconTheme": "material-icon-theme"</code></pre>
 
