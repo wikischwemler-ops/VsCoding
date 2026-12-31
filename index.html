@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VS Code einrichten: Material Icon Theme und Demo-Workspace</title>
+<style>
+  body{font-family:Segoe UI,system-ui,sans-serif;max-width:820px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#1f2430;background:#f7f8fa}
+  h1{font-size:1.7rem} h2{margin-top:2rem;border-bottom:2px solid #d9dde5;padding-bottom:.2rem}
+  pre{background:#1e2330;color:#e6e9f0;padding:.8rem 1rem;border-radius:8px;overflow:auto}
+  code{background:#e8ebf1;padding:.1rem .35rem;border-radius:4px} pre code{background:none;padding:0}
+  .hint{background:#fff6dd;border-left:4px solid #e0a800;padding:.6rem .9rem;border-radius:4px}
+  table{border-collapse:collapse} td,th{border:1px solid #cfd4de;padding:.3rem .7rem;text-align:left}
+</style>
+</head>
+<body>
+<h1>VS Code einrichten</h1>
+<p>Ziel: VS Code zeigt Dateien mit dem <b>Material Icon Theme</b> und öffnet einen <b>Demo-Workspace</b> mit Beispieldateien.</p>
+
+<h2>Schneller Weg (empfohlen)</h2>
+<ol>
+  <li>Dieses Repository klonen oder als ZIP laden.</li>
+  <li>Im Ordner <code>skripte</code> die Datei <code>vscode-einrichten.bat</code> doppelklicken.</li>
+  <li>Es öffnet sich eine sichtbare Konsole, die offen bleibt. Sie führt alle Schritte unten aus und öffnet am Ende VS Code.</li>
+</ol>
+
+<h2>Von Hand, Schritt für Schritt</h2>
+
+<h3>Schritt 1: Voraussetzung prüfen</h3>
+<p>VS Code muss installiert sein und der Befehl <code>code</code> im Terminal funktionieren (PowerShell):</p>
+<pre><code>code --version</code></pre>
+<p class="hint">Kommt eine Fehlermeldung: VS Code installieren (Haken „Zum PATH hinzufügen“ lassen) und das Terminal neu öffnen.</p>
+
+<h3>Schritt 2: Material Icon Theme installieren</h3>
+<ol>
+  <li>In VS Code mit <b>Strg+Shift+X</b> die Erweiterungen öffnen.</li>
+  <li>Nach <b>Material Icon Theme</b> suchen. Der Autor ist Philipp Kief, die ID lautet <code>PKief.material-icon-theme</code>.</li>
+  <li>Auf <b>Installieren</b> klicken.</li>
+  <li>Danach das Symbol-Design wählen (Schritt 3). Meist fragt VS Code beim Installieren danach.</li>
+</ol>
+<p>Alternativ im Terminal:</p>
+<pre><code>code --install-extension PKief.material-icon-theme</code></pre>
+
+<h3>Schritt 3: Symbol-Design aktivieren</h3>
+<p>Fragt VS Code nicht von selbst: <b>Strg+Shift+P</b> drücken, den Befehl „Dateisymbol-Design“ (englisch „File Icon Theme“) aufrufen und <b>Material Icon Theme</b> auswählen.</p>
+<p>Oder in der <code>settings.json</code> (<b>Strg+Shift+P</b>, „Benutzereinstellungen (JSON) öffnen“) diese Zeile eintragen:</p>
+<pre><code>"workbench.iconTheme": "material-icon-theme"</code></pre>
+
+<h3>Schritt 4: Demo-Workspace anlegen</h3>
+<p>Ordner <code>D:\workspace\Claude_Wsp\demo-workspace</code> erstellen und darin diese zehn Dateien anlegen (Inhalt ist egal, Beispielinhalt reicht):</p>
+<table>
+<tr><th>Datei</th><th>Zweck</th></tr>
+<tr><td><code>app.py</code></td><td>Python-Beispiel</td></tr>
+<tr><td><code>index.html</code></td><td>Webseite</td></tr>
+<tr><td><code>style.css</code></td><td>Stylesheet</td></tr>
+<tr><td><code>config.json</code></td><td>Konfiguration</td></tr>
+<tr><td><code>.env</code></td><td>Umgebungsvariablen (nur Beispielwerte, nie echte Schlüssel)</td></tr>
+<tr><td><code>.gitignore</code></td><td>Git-Ausnahmen</td></tr>
+<tr><td><code>README.md</code></td><td>Beschreibung</td></tr>
+<tr><td><code>AGENTS.md</code></td><td>Hinweise für KI-Agenten</td></tr>
+<tr><td><code>CLAUDE.md</code></td><td>Hinweise für Claude Code</td></tr>
+<tr><td><code>requirements.txt</code></td><td>Python-Pakete</td></tr>
+</table>
+<p>Schneller per PowerShell:</p>
+<pre><code>$ws = 'D:\workspace\Claude_Wsp\demo-workspace'
+New-Item -ItemType Directory -Force $ws
+'app.py','index.html','style.css','config.json','.env','.gitignore','README.md','AGENTS.md','CLAUDE.md','requirements.txt' |
+  ForEach-Object { New-Item -ItemType File -Force (Join-Path $ws $_) }</code></pre>
+
+<h3>Schritt 5: Workspace in VS Code öffnen</h3>
+<pre><code>code D:\workspace\Claude_Wsp\demo-workspace</code></pre>
+<p>Oder in VS Code <b>Datei → Ordner öffnen</b> und den Ordner wählen. Beim Hinweis „Vertrauen Sie den Autoren?“ auf <b>Ja</b> klicken.</p>
+
+<h3>Schritt 6: Ergebnis prüfen</h3>
+<p><img src="images/demo-workspace.png" alt="Explorer mit Material Icon Theme im demo-workspace" style="max-width:260px;border:1px solid #cfd4de;border-radius:6px"><br><small>So sieht der Explorer im fertigen Demo-Workspace aus.</small></p>
+<ul>
+  <li>Im Explorer (links, <b>Strg+Shift+E</b>) hat jede Datei ein farbiges Symbol, zum Beispiel Python, HTML, CSS, JSON.</li>
+  <li><code>.env</code>, <code>.gitignore</code>, <code>README.md</code>, <code>AGENTS.md</code> und <code>CLAUDE.md</code> haben eigene Symbole.</li>
+  <li>Sieht alles gleich grau aus: Schritt 3 wiederholen, danach VS Code neu starten.</li>
+</ul>
+
+<p class="hint">Hinweis: <code>.env</code> enthält nur Platzhalter. Echte Passwörter oder Tokens gehören nie in ein Repository.</p>
+</body>
+</html>
