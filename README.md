@@ -1,10 +1,10 @@
 # VsCoding
 
-Richtet VS Code mit dem **Material Icon Theme** und einem **Demo-Workspace** ein, entweder automatisch per Skript oder Schritt für Schritt nach einer deutschen Anleitung.
+Sets up VS Code with the **Material Icon Theme** and a **demo workspace**, either automatically with a script or step by step with a German guide.
 
-## Benutzen
+## Key points
 
-- **Schnell:** `skripte\vscode-einrichten.bat` doppelklicken. Das Skript installiert die Erweiterung, legt `D:\workspace\Claude_Wsp\demo-workspace` an, stellt die Symbole ein und öffnet den Ordner. Die Konsole bleibt offen.
-- **Von Hand:** [`index.html`](index.html) im Browser öffnen und den Schritten folgen.
+- **Quick:** double-click `skripte\vscode-einrichten.bat`. The script installs the extension, creates `D:\workspace\Claude_Wsp\demo-workspace`, sets the icons and opens the folder. The console stays open.
+- **By hand:** open [`index.html`](index.html) in the browser and follow the steps.
 
-Branch-Namen zweistufig, z. B. `docs/anleitung`; Prüfung einmal je Klon mit `tools\git_hooks_einrichten.bat` einschalten.
+Branch names have two levels, e.g. `docs/anleitung`; switch on the check once per clone with `tools\git_hooks_einrichten.bat`.
