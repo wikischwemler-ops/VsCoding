@@ -2,6 +2,8 @@
 
 Sets up VS Code with the **Material Icon Theme** and a **demo workspace**, either automatically with a script or step by step with a German guide.
 
+![VS Code with the Material Icon Theme and the demo workspace](images/vscode-fenster.png)
+
 ## Key points
 
 - **Quick:** double-click `skripte\vscode-einrichten.bat`. The script installs the extension, creates `D:\workspace\Claude_Wsp\demo-workspace`, sets the icons and opens the folder. The console stays open.
